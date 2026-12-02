@@ -172,6 +172,12 @@ never get `Reveal`: only the title stack staggers, the article itself paints.
   "last year" total + Less/More legend, horizontal scroll auto-pinned to the
   latest week. Entrance: grid fades in, colored blocks pop in level-by-level
   (see `LEVEL_REVEAL_*` in the component) — all disabled under reduced motion.
+- **Social proof carousel (home, replaces the old availability card):** one slide
+  per view in a scroll-snap strip (swipe or outline arrow buttons); each image
+  fills the column at its natural aspect ratio — never cropped — with a mono
+  caption and optional source link. Source pixel size goes in the slide config to
+  avoid layout shift. Empty state is a dashed placeholder tile. No autoplay;
+  arrow scrolling is instant under reduced motion.
 - **Buttons:** one primary (accent fill, `--accent-ink` text, 8px radius); everything
   else is a ghost/outline link-button.
 - **Footer wordmark:** the ParticleText canvas (`src/components/ParticleText.jsx`)

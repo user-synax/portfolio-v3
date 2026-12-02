@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
-import { AvailableCard } from "@/components/available-card";
 import { GithubStatsSection } from "@/components/github-stats";
 import { HeroContent } from "@/components/hero-content";
+import { SocialProofSection } from "@/components/social-proof-section";
 import { SpotlightSection } from "@/components/spotlight-card";
 import { StackSection } from "@/components/stack-section";
 import { DiscordWidget } from "@/components/widgets/discord-widget";
@@ -53,7 +53,7 @@ export default function HomePage() {
 
       <GithubStatsSection />
 
-      <AvailableCard />
+      <SocialProofSection />
 
       <section aria-label="Live updates" className="mt-16">
         <div className="mb-3 flex items-center gap-3">

@@ -1,7 +1,7 @@
 import { Mail } from "lucide-react";
 import type { ComponentType, SVGProps } from "react";
 
-import { GithubIcon, LinkedinIcon, XIcon } from "@/components/icons";
+import { GithubIcon, InstagramIcon, LinkedinIcon, XIcon } from "@/components/icons";
 
 export type Social = {
   label: string;
@@ -11,6 +11,7 @@ export type Social = {
 };
 
 export const socials: Social[] = [
+  {label: "Instagram", href: "https://instagram.com/user_synax", icon: InstagramIcon},
   { label: "GitHub", href: "https://github.com/user-synax", icon: GithubIcon },
   { label: "LinkedIn", href: "https://linkedin.com/in/user-synax", icon: LinkedinIcon},
   { label: "X", href: "https://x.com/user_synax", icon: XIcon},

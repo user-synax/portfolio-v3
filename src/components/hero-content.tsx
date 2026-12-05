@@ -82,7 +82,7 @@ export function HeroContent() {
             <TechText
               text="Ayush"
               align="center"
-              accentColor="#ff5a36"
+              accentColor="#f10000"
               fontWeight={500}
               intro="assemble"
               style={{ marginLeft: "-5%" }}

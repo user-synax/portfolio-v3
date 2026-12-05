@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
 import { Reveal, RevealLine } from "@/components/reveal";
@@ -120,7 +121,12 @@ export default function ProjectsPage() {
           >
             <div className="flex items-baseline justify-between gap-4">
               <h2 className="font-display text-[1.0625rem] font-semibold tracking-tight">
-                {project.name}
+                <Link
+                  href={`/projects/${project.slug}`}
+                  className="transition-colors duration-150 hover:text-accent"
+                >
+                  {project.name}
+                </Link>
               </h2>
               <span className="font-mono text-[0.6875rem] text-faint">
                 {String(i + 1).padStart(2, "0")}

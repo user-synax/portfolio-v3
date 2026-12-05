@@ -81,7 +81,7 @@ that's the whole workflow.
 ```
 content/blogs/            # ← posts live here. Drop a .mdx file in, done.
 src/
-  app/                  # routes: /, /projects, /blogs, /blogs/[slug], /contact
+  app/                  # routes: /, /projects, /projects/[slug], /blogs, /blogs/[slug], /contact
     rss.xml/            # RSS 2.0 feed, built from content/blogs
     not-found.tsx       # 404 — caught by the root layout, on-brand
     loading.tsx         # streaming fallback matching the 640px column

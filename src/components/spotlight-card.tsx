@@ -14,19 +14,8 @@ import { projects, type Project } from "@/lib/projects";
  * Ayush's r-hover-card: hovering (or focusing) a tile opens a floating
  * image preview panel with the project description and links.
  *
- * Covers live under /public/projects/*.png — branded placeholders, swap
- * for real screenshots when you have them (update `covers` below).
+ * Covers and status live on each project in src/lib/projects.ts.
  */
-
-const covers: Record<string, string> = {
-  CampusZen: "/projects/campuszen.png",
-  Kivo: "/projects/kivo.png",
-};
-
-const status: Record<string, string> = {
-  CampusZen: "Soft launch",
-  Kivo: "Beta",
-};
 
 const featured = projects.filter((p) => p.name === "CampusZen" || p.name === "Kivo");
 
@@ -53,9 +42,9 @@ export function SpotlightSection() {
 }
 
 function SpotlightCard({ project }: { project: Project }) {
-  const cover = covers[project.name];
+  const cover = project.cover;
   const primary = project.site ?? project.repo;
-  const tag = status[project.name];
+  const tag = project.status;
 
   return (
     <HoverCard openDelay={120} closeDelay={120}>

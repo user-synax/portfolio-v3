@@ -187,8 +187,16 @@ never get `Reveal`: only the title stack staggers, the article itself paints.
   only content. Socials and copyright stay below it.
 - **Socials row:** icon-only 32px square buttons, border, hover: accent border + icon
   color. Placeholder links render as muted non-links (visually "coming soon").
-- **Project cards:** bordered rows with eyebrow index (`01`…), Fraunces title, tagline,
-  description, mono tag row, outbound links. No images — text-only keeps Lighthouse clean.
+- **Project cards:** bordered rows with eyebrow index (`01`…), Fraunces title (links to
+  the case study), tagline, description, mono tag row, outbound links. No images —
+  text-only keeps Lighthouse clean.
+- **Project case study (`/projects/[slug]`):** fixed header stack (mono status
+  eyebrow, Fraunces name, tagline, tag chips, outbound links, 16:9 cover) using the
+  standard `Reveal` entrance (the cover is the sixth and last line), then the
+  free-form MDX body in `.mdx-prose` — the same pipeline as blog posts, shared from
+  `src/lib/mdx.tsx`. Ends with a hairline rule and an accent "All projects"
+  back-link. The body never animates. Content lives inline in
+  `src/lib/projects.ts`.
 - **Blog list (`/blogs`):** same eyebrow → Fraunces title → muted body stack as the
   other subpages, then bordered `bg-surface` rows. Each row: mono meta line
   (`01 · 20 Sep 2026 · 4 min read`), Fraunces `1.0625rem` title, meta-sized

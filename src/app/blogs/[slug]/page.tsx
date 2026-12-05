@@ -3,14 +3,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { parse, format } from "date-fns";
-import { compileMDX } from "next-mdx-remote/rsc";
-import remarkGfm from "remark-gfm";
-import rehypePrettyCode from "rehype-pretty-code";
 
 import { Reveal, RevealLine } from "@/components/reveal";
+import { renderMdx } from "@/lib/mdx";
 import { pageAlternates } from "@/lib/metadata";
 import { getAllPosts, getPost } from "@/lib/posts";
-import { mdxComponents } from "./mdx";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -87,21 +84,7 @@ export default async function BlogPostPage({ params }: Params) {
 
   const { post, content } = found;
 
-  // Compiled at build time in Node, so remark/rehype plugins can be passed
-  // as real functions here — that's what sidesteps Turbopack's restriction
-  // on function-valued plugins in next.config.
-  const { content: body } = await compileMDX({
-    source: content,
-    options: {
-      mdxOptions: {
-        remarkPlugins: [remarkGfm],
-        rehypePlugins: [
-          [rehypePrettyCode, { theme: "vitesse-dark", keepBackground: false }],
-        ],
-      },
-    },
-    components: mdxComponents,
-  });
+  const body = await renderMdx(content);
 
   return (
     <article className="mx-auto w-full max-w-[640px] px-5 pb-24 pt-16 sm:pt-20">

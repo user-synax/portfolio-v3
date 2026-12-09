@@ -30,6 +30,12 @@ See [.env.example](./.env.example):
 
 - `NEXT_PUBLIC_DISCORD_ID` — enables the Discord status widget on the home
   page via the [Lanyard API](https://lanyard.rest). Unset → widget hidden.
+- `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` (or the Vercel KV
+  aliases `KV_REST_API_URL` / `KV_REST_API_TOKEN`) — power the public
+  "Portfolio views" counter shown in the hero and footer. The home page
+  POSTs once per load to [`src/app/api/views/route.ts`](./src/app/api/views/route.ts),
+  which INCRs `portfolio:views` in Redis via plain REST `fetch` (no SDK).
+  Unset → counter hidden everywhere.
 - `RESEND_API_KEY`, `CONTACT_FROM`, `CONTACT_TO` — power the contact form.
   The form POSTs to [`src/app/api/contact/route.ts`](./src/app/api/contact/route.ts),
   which validates + sends via [Resend](https://resend.com). Until

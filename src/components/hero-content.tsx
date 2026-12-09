@@ -2,6 +2,8 @@ import { Reveal, RevealLine } from "@/components/reveal";
 import { SocialLinks } from "@/components/social-links";
 import TechText from "@/components/TechText";
 import { buttonVariants } from "@/components/ui/button";
+import { ViewCounter } from "@/components/view-counter";
+import { getViewCount } from "@/lib/view-counter";
 import { profile } from "@/lib/profile";
 import { cn } from "@/lib/utils";
 
@@ -25,7 +27,9 @@ function ProjectLink({ name }: { name: keyof typeof PROJECT_LINKS }) {
   );
 }
 
-export function HeroContent() {
+export async function HeroContent() {
+  const views = await getViewCount();
+
   return (
     <div>
       {/* Banner + overlapping avatar. Plain <img> so any URL in profile.ts works
@@ -135,6 +139,7 @@ export function HeroContent() {
             </div>
             <SocialLinks />
           </div>
+          <ViewCounter initialViews={views} ping className="mt-3 block" />
         </RevealLine>
       </Reveal>
     </div>

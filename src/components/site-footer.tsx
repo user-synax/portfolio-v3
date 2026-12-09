@@ -1,7 +1,11 @@
 import ParticleText from "@/components/ParticleText";
 import { SocialLinks } from "@/components/social-links";
+import { ViewCounter } from "@/components/view-counter";
+import { getViewCount } from "@/lib/view-counter";
 
-export function SiteFooter() {
+export async function SiteFooter() {
+  const views = await getViewCount();
+
   return (
     <footer className="border-t border-border">
       <div className="mx-auto flex w-full max-w-[640px] flex-col gap-4 px-5 py-8">
@@ -18,6 +22,7 @@ export function SiteFooter() {
           />
         </div>
         <SocialLinks />
+        <ViewCounter initialViews={views} />
         <p className="text-[0.8125rem] text-faint">
           © {new Date().getFullYear()} Ayush · Built with Next.js, Tailwind &
           shadcn/ui

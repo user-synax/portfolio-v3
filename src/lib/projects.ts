@@ -11,6 +11,8 @@ export type Project = {
   repo?: string;
   /** 16:9 cover under /public/projects/ (optional). */
   cover?: string;
+  /** Live, no-auth demo URL framed in the case-study header (replaces cover). */
+  embed?: string;
   /** Short launch state, used as the case-study eyebrow. */
   status?: string;
   /**
@@ -98,9 +100,10 @@ Beta.
     description: `A free, Duolingo-style web app for learning programming.
 Bite-sized lessons. Real code in your browser. Gamified. Fun. For everyone.`,
     tags: ["Next.js", "TypeScript", "MongoDB", "Bun"],
-    site: "https://coding.synax.me",
+    site: "https://codingo.synax.me",
     repo: "https://github.com/user-synax/codingo",
     status: "Live",
+    embed: "https://codingo.synax.me/demo",
     content: `## The problem
 
 Learning to code usually starts with a wall of videos or a paid course. The first ten minutes decide whether someone keeps going.
@@ -117,6 +120,8 @@ Running learner code, checking it instantly and keeping the loop fun at the same
 
 
 ## Where it stands
+
+Live at codingo.synax.me. The demo above is the real Lesson 1 — multiple choice, fill-in-the-blank, predict-the-output, arranging blocks and a write-code exercise — playable with no signup. Full courses, XP and streaks need a free account.
 `,
   },
 ];

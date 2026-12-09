@@ -132,7 +132,37 @@ export default async function ProjectPage({ params }: Params) {
             )}
           </RevealLine>
         )}
-        {project.cover && (
+        {project.embed ? (
+          <RevealLine
+            index={6}
+            className="mt-2 overflow-hidden rounded-lg border border-border bg-surface"
+          >
+            <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-2.5">
+              <span className="font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-accent">
+                Live demo · No signup needed
+              </span>
+              <a
+                href={project.embed}
+                target="_blank"
+                rel="noreferrer"
+                className="underline-slide inline-flex items-center gap-1 text-sm text-accent"
+              >
+                Open full screen
+                <ArrowUpRight className="size-3.5" />
+              </a>
+            </div>
+            {/* Framed live demo (public, no-auth route). Sandbox keeps the
+                frame on a short leash; height fits one exercise screen
+                (code editor included), taller content scrolls inside. */}
+            <iframe
+              src={project.embed}
+              title={`${project.name} live demo lesson`}
+              loading="lazy"
+              sandbox="allow-scripts allow-same-origin allow-forms"
+              className="block h-[720px] max-h-[85vh] w-full"
+            />
+          </RevealLine>
+        ) : project.cover ? (
           <RevealLine
             index={6}
             className="mt-2 overflow-hidden rounded-lg border border-border bg-surface"
@@ -146,7 +176,7 @@ export default async function ProjectPage({ params }: Params) {
               className="aspect-[16/9] w-full object-cover"
             />
           </RevealLine>
-        )}
+        ) : null}
       </Reveal>
 
       <div className="mdx-prose mt-8">{body}</div>

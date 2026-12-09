@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 const PROJECT_LINKS = {
   CampusZen: "https://campuszen.tech",
   Kivo: "https://kivo.usersynax.dev",
-  Codingo: "https://coding.synax.me",
+  Codingo: "https://codingo.synax.me",
 } as const;
 
 function ProjectLink({ name }: { name: keyof typeof PROJECT_LINKS }) {

@@ -194,7 +194,9 @@ never get `Reveal`: only the title stack staggers, the article itself paints.
   eyebrow, Fraunces name, tagline, tag chips, outbound links, 16:9 cover) using the
   standard `Reveal` entrance (the cover is the sixth and last line), then the
   free-form MDX body in `.mdx-prose` — the same pipeline as blog posts, shared from
-  `src/lib/mdx.tsx`. Ends with a hairline rule and an accent "All projects"
+  `src/lib/mdx.tsx`. If a project sets `embed` (a public, no-auth demo URL), the
+  cover slot becomes a framed live demo with a mono "no signup" header bar and a
+  full-screen link instead of a static image. Ends with a hairline rule and an accent "All projects"
   back-link. The body never animates. Content lives inline in
   `src/lib/projects.ts`.
 - **Blog list (`/blogs`):** same eyebrow → Fraunces title → muted body stack as the

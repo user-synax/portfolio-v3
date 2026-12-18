@@ -7,6 +7,7 @@ import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { PageTransition } from "@/components/page-transition";
+import Dither from "@/components/Dither";
 import { pageAlternates } from "@/lib/metadata";
 
 const fraunces = Fraunces({
@@ -80,6 +81,26 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             className={`dark ${GeistSans.variable} ${GeistMono.variable} ${fraunces.variable} h-full scroll-smooth antialiased`}
         >
             <body className="flex min-h-dvh flex-col">
+                <Dither
+                    className="portfolio-dither"
+                    waveColor="#e8b34b"
+                    backgroundColor="transparent"
+                    ditherMode="halftone"
+                    colorNum={4}
+                    pixelSize={3}
+                    scale={1.25}
+                    waveSpeed={0.018}
+                    waveFrequency={2.4}
+                    waveAmplitude={0.22}
+                    contrast={1.15}
+                    enableMouseInteraction
+                    mouseEffect="ripple"
+                    mouseRadius={0.22}
+                    mouseStrength={0.35}
+                    trail={0.25}
+                    clickRipple
+                    intro={false}
+                />
                 <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{

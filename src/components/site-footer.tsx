@@ -7,7 +7,7 @@ export async function SiteFooter() {
   const views = await getViewCount();
 
   return (
-    <footer className="border-t border-border">
+    <footer className="relative z-10 border-t border-border">
       <div className="mx-auto flex w-full max-w-[640px] flex-col gap-4 px-5 py-8">
         <div className="font-display">
           {/* Canvas can't resolve CSS vars — #e8b34b is the design.md accent. */}

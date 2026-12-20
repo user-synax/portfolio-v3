@@ -373,11 +373,10 @@ const ContributionGraphBlockTooltip = () => {
       <div className="relative rounded-lg border border-white/10 bg-zinc-950 px-2.5 py-1 text-white shadow-[0_8px_26px_-8px_rgba(0,0,0,0.55)] dark:border-black/10 dark:bg-zinc-100 dark:text-zinc-950">
         {payload.content ?? (
           <div className="flex items-baseline gap-1.5 whitespace-nowrap text-[11px] leading-none">
-            <span className="font-semibold">
-              {formatCommitLabel(payload.activity.count)}
-            </span>
-            <span className="text-zinc-400 dark:text-zinc-600">
-              on {formatActivityDate(payload.activity.date)}
+            <span className="font-medium">
+              {formatActivityDate(payload.activity.date)}:{" "}
+              {payload.activity.count} contribution
+              {payload.activity.count === 1 ? "" : "s"}
             </span>
           </div>
         )}
@@ -802,41 +801,63 @@ export const ContributionGraphBlock = ({
     });
   };
 
+  const cellClassName = cn(
+    "origin-center [transform-box:fill-box]",
+    loading
+      ? "animate-pulse"
+      : "transition-transform duration-200 ease-out hover:scale-125",
+    showEntrance &&
+      (activity.level === 0
+        ? "animate-[iconiq-cg-fade_0.4s_ease-out_backwards]"
+        : "animate-[iconiq-cg-pop_0.45s_cubic-bezier(0.22,1,0.36,1)_backwards]"),
+    "motion-reduce:animate-none",
+    className
+  );
+  const cellX = (blockSize + blockMargin) * weekIndex;
+  const cellY = labelHeight + (blockSize + blockMargin) * dayIndex;
+
   return (
-    <rect
-      aria-label={`${formatCommitLabel(activity.count)} on ${activity.date}`}
-      className={cn(
-        "origin-center [transform-box:fill-box]",
-        LEVEL_CLASSES,
-        loading
-          ? "animate-pulse"
-          : "transition-transform duration-200 ease-out hover:scale-125",
-        showEntrance &&
-          (activity.level === 0
-            ? "animate-[iconiq-cg-fade_0.4s_ease-out_backwards]"
-            : "animate-[iconiq-cg-pop_0.45s_cubic-bezier(0.22,1,0.36,1)_backwards]"),
-        "motion-reduce:animate-none",
-        className
+    <>
+      <rect
+        aria-label={`${formatCommitLabel(activity.count)} on ${activity.date}`}
+        className={cn(cellClassName, LEVEL_CLASSES)}
+        data-count={activity.count}
+        data-date={activity.date}
+        data-level={activity.level}
+        height={blockSize}
+        onBlur={showTooltip ? () => tooltipApi?.hide() : undefined}
+        onFocus={showTooltip ? revealTooltip : undefined}
+        onMouseEnter={showTooltip ? revealTooltip : undefined}
+        onMouseLeave={showTooltip ? () => tooltipApi?.hide() : undefined}
+        rx={blockRadius}
+        ry={blockRadius}
+        style={{
+          ...(showEntrance || loading ? { animationDelay } : {}),
+          ...style,
+        }}
+        width={blockSize}
+        x={cellX}
+        y={cellY}
+        {...props}
+      />
+      {activity.count > 0 && (
+        <text
+          aria-hidden="true"
+          className={cellClassName}
+          dominantBaseline="central"
+          fill={activity.level >= 3 ? "#052e16" : "#ffffff"}
+          fontSize={Math.max(6, blockSize * 0.57)}
+          fontWeight={600}
+          pointerEvents="none"
+          style={showEntrance || loading ? { animationDelay } : undefined}
+          textAnchor="middle"
+          x={cellX + blockSize / 2}
+          y={cellY + blockSize / 2}
+        >
+          {activity.count > 99 ? "99+" : activity.count}
+        </text>
       )}
-      data-count={activity.count}
-      data-date={activity.date}
-      data-level={activity.level}
-      height={blockSize}
-      onBlur={showTooltip ? () => tooltipApi?.hide() : undefined}
-      onFocus={showTooltip ? revealTooltip : undefined}
-      onMouseEnter={showTooltip ? revealTooltip : undefined}
-      onMouseLeave={showTooltip ? () => tooltipApi?.hide() : undefined}
-      rx={blockRadius}
-      ry={blockRadius}
-      style={{
-        ...(showEntrance || loading ? { animationDelay } : {}),
-        ...style,
-      }}
-      width={blockSize}
-      x={(blockSize + blockMargin) * weekIndex}
-      y={labelHeight + (blockSize + blockMargin) * dayIndex}
-      {...props}
-    />
+    </>
   );
 };
 

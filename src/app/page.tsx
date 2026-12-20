@@ -41,7 +41,7 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   return (
-    <div className="mx-auto w-full max-w-[640px] lg:max-w-[720px] px-5 pb-24 pt-16 sm:pt-24">
+    <div className="mx-auto w-full max-w-[640px] lg:max-w-[720px] px-5 pb-24 pt-10 sm:pt-16">
       <HeroContent />
 
       <StackSection />

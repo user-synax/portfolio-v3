@@ -77,11 +77,8 @@ export async function HeroContent() {
       </div>
 
       <Reveal className="mt-2 flex flex-col gap-4">
-        <RevealLine
-          as="div"
-          index={3}
-          className="flex flex-wrap items-center gap-x-3 gap-y-1"
-        >
+        <RevealLine as="div" index={3}>
+          <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
           <h1 className="font-display h-20 w-40 font-medium sm:h-28 sm:w-56">
             {/* align-left + -5% cancels TechText's built-in 5% inset so the
                 word lines up with the bio below on every screen size. */}
@@ -95,16 +92,14 @@ export async function HeroContent() {
               sweep={true}
             />
           </h1>
-          <span className="font-mono text-[0.8125rem] text-faint">
-            @user-synax
-          </span>
+          <WoodyWink size={64} rotate={-4} />
+          </div>
         </RevealLine>
         <RevealLine as="div" index={4}>
-          <div className="flex items-start justify-between">
-            <WoodyWink size={60} rotate={-4} />
-            <SolidStar size={52} />
+          <div className="flex items-center gap-3">
+            <HeroGreeting />
+            <SolidStar size={36} />
           </div>
-          <HeroGreeting />
           <div className="-mx-5 mt-4 border-t border-dashed border-border" aria-hidden="true" />
           <ul className="mt-5 flex flex-col gap-4">
             <li className="flex gap-3">

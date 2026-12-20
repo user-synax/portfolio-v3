@@ -33,7 +33,7 @@ export function GithubStatsSection() {
         <h2 className="text-[1.0625rem] font-semibold tracking-tight text-foreground">GitHub stats</h2>
       </div>
       <div className="rounded-lg border border-border bg-surface p-4">
-        <ContributionGraph username={GITHUB_USERNAME}>
+        <ContributionGraph username={GITHUB_USERNAME} blockSize={14} blockMargin={3} blockRadius={7}>
           <ContributionGraphCalendar>
             {({ activity, weekIndex, dayIndex }) => (
               <ContributionGraphBlock

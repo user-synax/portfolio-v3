@@ -146,14 +146,14 @@ never get `Reveal`: only the title stack staggers, the article itself paints.
   column-width tile (`h-32` mobile / `h-40` desktop), 8px radius, hairline
   border, image `object-cover`. Avatar is a 96px/112px circle overlapping the
   banner's bottom-left by 40px/48px, with a 4px `--background` ring and a
-  hairline border to separate it. The name keeps the Hero name scale with the
-  `@user-synax` handle in mono/faint beside it; intro, buttons and socials stack
+  hairline border to separate it. The name keeps the Hero name scale, with the
+  WoodyWink sheriff sticker at its top-right; intro, buttons and socials stack
   below. The name itself is drawn by the TechText
   canvas wordmark (`src/components/TechText.jsx`) in Fraunces at weight 500,
   fitted to an 80px/112px box and left-aligned to the column edge, with the
   accent only on its hover outline. Below the name, an intro block (reference
-  the owner picked, replacing the old bio paragraphs): a `trazo-stickers`
-  corner pair (WoodyWink left, SolidStar right), a time-based italic greeting
+  the owner picked, replacing the old bio paragraphs): a time-based italic
+  greeting with a `SolidStar` sticker right beside it
   (`src/components/hero-greeting.tsx` — visitor-local morning/afternoon/
   evening, static "Good morning!" default so SSR and hydration match), a
   full-width dashed rule, then three bullets — bold lead-in with an inline
@@ -200,7 +200,9 @@ never get `Reveal`: only the title stack staggers, the article itself paints.
   Ayush's `contribution-graph.tsx`, inside a bordered `bg-surface` card.
   GitHub-green level ramp (level 0 = muted raised tone), month labels, rolling
   "last year" total + Less/More legend, horizontal scroll auto-pinned to the
-  latest week. Entrance: grid fades in, colored blocks pop in level-by-level
+  latest week. Cells are 14px circles (radius 7, margin 3) showing the day's
+  count as a number when > 0 (dark text on levels 3–4, white below; "99+" cap);
+  hovering/focusing a cell shows "11 Jun 2026: 38 contributions". Entrance: grid fades in, colored blocks pop in level-by-level
   (see `LEVEL_REVEAL_*` in the component) — all disabled under reduced motion.
 - **Buttons:** one primary (accent fill, `--accent-ink` text, 8px radius); everything
   else is a ghost/outline link-button.

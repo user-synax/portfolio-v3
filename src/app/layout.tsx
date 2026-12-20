@@ -89,10 +89,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                     colorNum={4}
                     pixelSize={3}
                     scale={1.25}
-                    waveSpeed={0.018}
+                    waveSpeed={0.012}
                     waveFrequency={2.4}
-                    waveAmplitude={0.22}
-                    contrast={1.15}
+                    waveAmplitude={0.14}
+                    contrast={1.05}
                     enableMouseInteraction
                     mouseEffect="ripple"
                     mouseRadius={0.22}

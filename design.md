@@ -143,8 +143,9 @@ never get `Reveal`: only the title stack staggers, the article itself paints.
   separates sections edge-to-edge. Cards inside
   the column keep their `--surface` fill.
 - **Profile header (home):** replaces the old text-only hero. Banner is a
-  column-width tile (`h-32` mobile / `h-40` desktop), 8px radius, hairline
-  border, image `object-cover`. Avatar is a 96px/112px circle overlapping the
+  column-width tile (`aspect-[3/1]`, `max-h-40` / `sm:max-h-56`), 8px radius,
+  hairline border, image `object-cover` with pixelated rendering (the current
+  banner is a 540×304 pixel-art GIF, so a panoramic crop would stretch it). Avatar is a 96px/112px circle overlapping the
   banner's bottom-left by 40px/48px, with a 4px `--background` ring and a
   hairline border to separate it. The name keeps the Hero name scale, with the
   WoodyWink sheriff sticker at its top-right; intro, buttons and socials stack

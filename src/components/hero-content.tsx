@@ -38,7 +38,7 @@ export async function HeroContent() {
           without next/image remote config. */}
       <div className="relative">
         <div
-          className="h-32 overflow-hidden rounded-lg border border-border sm:h-40"
+          className="aspect-[3/1] max-h-40 overflow-hidden rounded-lg border border-border sm:max-h-56"
           style={
             profile.bannerUrl
               ? undefined
@@ -53,7 +53,7 @@ export async function HeroContent() {
             <img
               src={profile.bannerUrl}
               alt=""
-              className="size-full object-cover"
+              className="size-full object-cover [image-rendering:pixelated]"
             />
           )}
         </div>

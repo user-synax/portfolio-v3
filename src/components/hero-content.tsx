@@ -1,3 +1,4 @@
+import { HeroGreeting } from "@/components/hero-greeting";
 import { Reveal, RevealLine } from "@/components/reveal";
 import { SocialLinks } from "@/components/social-links";
 import TechText from "@/components/TechText";
@@ -6,6 +7,7 @@ import { ViewCounter } from "@/components/view-counter";
 import { getViewCount } from "@/lib/view-counter";
 import { profile } from "@/lib/profile";
 import { cn } from "@/lib/utils";
+import { CrtMonitor, PaperPlane, SolidStar, SpiralNotebook, WoodyWink } from "trazo-stickers";
 
 const PROJECT_LINKS = {
   CampusZen: "https://campuszen.tech",
@@ -97,23 +99,64 @@ export async function HeroContent() {
             @user-synax
           </span>
         </RevealLine>
-        <RevealLine
-          as="p"
-          index={4}
-          className="max-w-[52ch] text-[0.9375rem] leading-relaxed text-zinc-300"
-        >
-          Full-stack developer building and securing web apps.
+        <RevealLine as="div" index={4}>
+          <div className="flex items-start justify-between">
+            <WoodyWink size={60} rotate={-4} />
+            <SolidStar size={52} />
+          </div>
+          <HeroGreeting />
+          <div className="-mx-5 mt-4 border-t border-dashed border-border" aria-hidden="true" />
+          <ul className="mt-5 flex flex-col gap-4">
+            <li className="flex gap-3">
+              <span
+                aria-hidden="true"
+                className="mt-2 size-1.5 shrink-0 rounded-full bg-faint"
+              />
+              <p className="text-[0.9375rem] leading-relaxed text-zinc-300">
+                <strong className="font-medium text-foreground">
+                  I&apos;m Ayush. I build full-stack web apps
+                </strong>{" "}
+                <span className="mx-0.5 inline-block align-[-0.4em]">
+                  <CrtMonitor size={28} />
+                </span>{" "}
+                from the first rough idea to things real people open every day.
+              </p>
+            </li>
+            <li className="flex gap-3">
+              <span
+                aria-hidden="true"
+                className="mt-2 size-1.5 shrink-0 rounded-full bg-faint"
+              />
+              <p className="text-[0.9375rem] leading-relaxed text-zinc-300">
+                <strong className="font-medium text-foreground">
+                  I share the decisions, mistakes, and lessons
+                </strong>{" "}
+                <span className="mx-0.5 inline-block align-[-0.4em]">
+                  <SpiralNotebook size={28} />
+                </span>{" "}
+                along the way, because the process is often more useful than a
+                polished launch announcement.
+              </p>
+            </li>
+            <li className="flex gap-3">
+              <span
+                aria-hidden="true"
+                className="mt-2 size-1.5 shrink-0 rounded-full bg-faint"
+              />
+              <p className="text-[0.9375rem] leading-relaxed text-zinc-300">
+                <strong className="font-medium text-foreground">
+                  Right now, I&apos;m shipping <ProjectLink name="CampusZen" />,{" "}
+                  <ProjectLink name="Kivo" /> and <ProjectLink name="Codingo" />
+                </strong>{" "}
+                <span className="mx-0.5 inline-block align-[-0.4em]">
+                  <PaperPlane size={26} />
+                </span>{" "}
+                and becoming a sharper, more secure developer with every release.
+              </p>
+            </li>
+          </ul>
         </RevealLine>
-        <RevealLine
-          as="p"
-          index={5}
-          className="max-w-[60ch] text-[0.9375rem] leading-relaxed text-zinc-300"
-        >
-          I build with Next.js, TypeScript and Tailwind day to day — currently{" "}
-          <ProjectLink name="CampusZen" />, <ProjectLink name="Kivo" /> and{" "}
-          <ProjectLink name="Codingo" />.
-        </RevealLine>
-        <RevealLine index={6}>
+        <RevealLine index={5}>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
             <div className="flex flex-wrap items-center gap-2.5">
               <a

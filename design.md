@@ -147,23 +147,19 @@ never get `Reveal`: only the title stack staggers, the article itself paints.
   border, image `object-cover`. Avatar is a 96px/112px circle overlapping the
   banner's bottom-left by 40px/48px, with a 4px `--background` ring and a
   hairline border to separate it. The name keeps the Hero name scale with the
-  `@user-synax` handle in mono/faint beside it; bio, buttons and socials stack
-  below as before. The name itself is drawn by the TechText
+  `@user-synax` handle in mono/faint beside it; intro, buttons and socials stack
+  below. The name itself is drawn by the TechText
   canvas wordmark (`src/components/TechText.jsx`) in Fraunces at weight 500,
   fitted to an 80px/112px box and left-aligned to the column edge, with the
-  accent only on its hover outline. The bio's closing phrase is a slow
-  `DiaText` role loop (`src/components/hero-role.tsx` wrapping
-  `src/components/ui/dia-text.tsx`): the sentence reads "Building and
-  securing web apps as a …" and the role rotates through "Full-stack
-  developer.", "Bug whisperer.", "TypeScript therapist." and "Coffee-to-code
-  compiler." — swept in by a 1.2s gradient in existing tokens
-  (`--accent` → `--accent-hover` → `--muted`), held 2.4s, settled into
-  `--foreground`. The role sits at the end of the sentence on purpose: the
-  sweep's fixed-width box only hides its spare width at a line end, so the
-  sentence never jumps between phrases and wraps naturally (prefix / role)
-  on narrow screens. The wrapper overrides DiaText's align-bottom /
-  leading-100% box so the role sits on the bio's text baseline. Reduced
-  motion: instant settle, no loop. URLs live in
+  accent only on its hover outline. Below the name, an intro block (reference
+  the owner picked, replacing the old bio paragraphs): a `trazo-stickers`
+  corner pair (WoodyWink left, SolidStar right), a time-based italic greeting
+  (`src/components/hero-greeting.tsx` — visitor-local morning/afternoon/
+  evening, static "Good morning!" default so SSR and hydration match), a
+  full-width dashed rule, then three bullets — bold lead-in with an inline
+  hand-drawn sticker (`CrtMonitor` / `SpiralNotebook` / `PaperPlane`) and a
+  muted continuation; the project names in the third bullet link out via the
+  existing `ProjectLink`. URLs live in
   `src/lib/profile.ts` and load via
   plain `<img>` (no next/image remote config needed); empty values fall back to
   a token-only gradient banner and an "A" initial avatar.

@@ -14,7 +14,7 @@ import { Button } from "@/components/ui/button";
  */
 export default function NotFound() {
   return (
-    <div className="mx-auto w-full max-w-[640px] px-5 pb-24 pt-16 sm:pt-20">
+    <div className="mx-auto w-full max-w-[640px] lg:max-w-[720px] px-5 pb-24 pt-16 sm:pt-20">
       <p className="font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-accent">
         Error 404
       </p>

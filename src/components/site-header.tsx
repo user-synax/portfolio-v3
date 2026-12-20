@@ -32,7 +32,7 @@ function NavLink({ label, href }: { label: string; href: string }) {
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur-md">
-      <div className="mx-auto flex h-14 w-full max-w-[640px] items-center justify-between px-5">
+      <div className="mx-auto flex h-14 w-full max-w-[640px] lg:max-w-[720px] items-center justify-between px-5">
         <Link
           href="/"
           className="font-display text-lg font-medium tracking-tight transition-colors duration-150 hover:text-accent"

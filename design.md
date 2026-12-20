@@ -74,9 +74,7 @@ Base unit **4px**. No custom spacing values outside this scale.
 
 - Section rhythm: 96px desktop / 64px mobile
 - Stack gaps: 8 / 12 / 16 / 24 / 32
-- Content column: `max-w-[640px]`, horizontal padding `px-5` on mobile, `px-0` at ≥640px
-- Widgets row: 3-up at `lg`, 2-up at `sm`, 1-up below; `gap-3`
-
+- Content column: `max-w-[640px]`, widening to `lg:max-w-[720px]` on desktop (shell, header, footer and every page), horizontal padding `px-5`
 ## Type scale (deliberately restrained)
 
 | Style          | Size / leading      | Weight | Family      | Notes                          |
@@ -136,6 +134,14 @@ never get `Reveal`: only the title stack staggers, the article itself paints.
 
 - **Nav (persistent):** top bar inside the 640px column. Wordmark left (Fraunces "Ayush"),
   links right. Active link: accent text. Inactive: muted → foreground on hover.
+- **Centre column shell (all pages):** header, main and footer sit inside one
+  centred `max-w-[640px] lg:max-w-[720px]` column (`src/app/layout.tsx`) with a pure-black
+  (`bg-black`) fill and faint vertical hairlines (`border-x`) running the full
+  height. The fixed DotGrid halftone therefore only shows in the side gutters;
+  the centre stays flat black. Homepage section titles sit in a full-width
+  heading band (`-mx-5 border-y border-dashed px-5 py-3`, semibold title) that
+  separates sections edge-to-edge. Cards inside
+  the column keep their `--surface` fill.
 - **Profile header (home):** replaces the old text-only hero. Banner is a
   column-width tile (`h-32` mobile / `h-40` desktop), 8px radius, hairline
   border, image `object-cover`. Avatar is a 96px/112px circle overlapping the
@@ -161,36 +167,45 @@ never get `Reveal`: only the title stack staggers, the article itself paints.
   `src/lib/profile.ts` and load via
   plain `<img>` (no next/image remote config needed); empty values fall back to
   a token-only gradient banner and an "A" initial avatar.
-- **Eyebrow labels:** mono uppercase — every widget card and section starts with one.
-- **Widget cards (home):** eyebrow label, one-line value, caption below; `min-h` to avoid
-  layout shift; fixed width for status dots.
-- **Spotlight cards (home "Now building"):** bordered tile with 16:9 cover image
-  (`/public/projects/*.png` — swap for real screenshots), mono status eyebrow,
-  Fraunces title, tagline, outbound links. Hover: -1px lift + accent border, image
-  scales 1.03 (150ms). The tile is the trigger for Ayush's `r-hover-card` — hover
-  or keyboard-focus opens a floating image-preview panel with description + links.
-- **Stack chips (home, under the hero):** small bordered chips (`rounded-md`,
-  `gap-2` row, `h-8`) with a 16px skillicons.dev logo + mono uppercase label,
+- **Eyebrow labels:** mono uppercase — card labels and subpage title stacks still start with one; homepage section titles use the heading band under "Centre column shell" instead.
+- **Spotlight cards (home "Now building"):** deliberately simple bordered text
+  cards (server component, no cover image, no hover preview): mono status
+  eyebrow, Fraunces title linking to the live site/repo, tagline, and explicit
+  "Visit site" / "GitHub" links pinned to the card bottom. Hover: -1px lift +
+  accent border (150ms), title → accent.
+- **Stack chips (home, under the hero):** small bordered chips (`rounded-lg`,
+  dashed border, `gap-2` row, `h-9`) with a 20px colorful logo + sans name,
   rendered from one typed config array (`STACK_GROUPS` in
-  `src/components/stack-section.tsx`) grouped Frontend / Backend / Database /
-  Infra / Tools. Primary tools (Next.js, TypeScript, Tailwind, Node.js,
+  `src/components/stack-section.tsx`). Primary tools (Next.js, TypeScript, Tailwind, Node.js,
   PostgreSQL) get a slightly brighter neutral border + foreground text — no
   loud color. Every chip gets the standard 150ms hover/focus lift (−1px,
   accent border) plus a CSS-only `role="tooltip"` note from the config on
   hover/focus; both are disabled under reduced motion. Logos render in full
-  color — the only "brand color" allowed on the page.
+  color — the only "brand color" allowed on the page. Layout (all screens,
+  following a reference the owner picked): six groups — Language / Frontend /
+  Backend / Database / Infra / Workflow & AI, ~26 tools — as numbered rows
+  (`01` mono/faint + label in a left column, widening at `sm`/`lg`) separated
+  by dashed hairlines; chips are dashed 36px pills with a 20px colorful logo
+  and an always-visible name. Brands skillicons.dev lacks (shadcn/ui, TanStack,
+  tRPC, better-auth, Cursor, AI SDK) load from the simpleicons CDN via each
+  item's `src` override, forced white where the brand mark is black so it
+  stays visible on the dark surface. Hover/focus tooltip shows name + note.
+- **Socials section (home, under Stack):** dashed-frame grid (`rounded-lg`,
+  dashed hairlines between cells) of profile cells — bordered 40px icon tile,
+  name (foreground/500), mono handle below. One column on mobile, two from
+  `sm`. Whole cell is the link (new tab; Email = mailto), hover `bg-surface`
+  + tile icon → accent, focus inset accent ring. Cells without a confirmed
+  handle yet (Peerlist / Discord / Reddit) render as muted non-link
+  "Coming soon" placeholders — same convention as the hero socials row;
+  giving a cell `href` + handle in `socials-section.tsx` makes it live.
+  Brand icons live in `src/components/icons.tsx` (simple-icons paths,
+  `currentColor`).
 - **GitHub stats card (home, under "Now building"):** contribution calendar from
   Ayush's `contribution-graph.tsx`, inside a bordered `bg-surface` card.
   GitHub-green level ramp (level 0 = muted raised tone), month labels, rolling
   "last year" total + Less/More legend, horizontal scroll auto-pinned to the
   latest week. Entrance: grid fades in, colored blocks pop in level-by-level
   (see `LEVEL_REVEAL_*` in the component) — all disabled under reduced motion.
-- **Social proof carousel (home, replaces the old availability card):** one slide
-  per view in a scroll-snap strip (swipe or outline arrow buttons); each image
-  fills the column at its natural aspect ratio — never cropped — with a mono
-  caption and optional source link. Source pixel size goes in the slide config to
-  avoid layout shift. Empty state is a dashed placeholder tile. No autoplay;
-  arrow scrolling is instant under reduced motion.
 - **Buttons:** one primary (accent fill, `--accent-ink` text, 8px radius); everything
   else is a ghost/outline link-button.
 - **Footer wordmark:** the ParticleText canvas (`src/components/ParticleText.jsx`)
@@ -257,12 +272,11 @@ fenced block.
 
 ## Performance rules
 
-- Home spotlight covers are local PNGs (`/public/projects/`), `loading="lazy"`, with
-  intrinsic width/height so there's no layout shift. Swap for compressed JPEG/WebP
-  screenshots later if wanted.
-- All live-data widgets are server components fetching with `next: { revalidate }`.
-  The contribution graph is the exception: it fetches client-side (its data source
-  is a render-function compound component) and shows a shimmer placeholder at the
+- Project covers are local PNGs (`/public/projects/`) used on the case-study
+  pages only — the home "Now building" cards are text-only, so no cover image
+  loads on the home page at all.
+- The contribution graph fetches client-side (its data source is a
+  render-function compound component) and shows a shimmer placeholder at the
   same footprint while loading.
 - Skillicons logos load directly from `skillicons.dev` as plain `<img>` (20px,
   lazy) — no next/image remote config needed.
@@ -271,6 +285,6 @@ fenced block.
   time, and no client JS ships for prose.
 - `/rss.xml` is a `force-static` route handler, built alongside the pages.
 - Client JS is limited to: route transition wrapper, nav active state, Reveal
-  (texts-reveal trigger), contact form, hover-card, contribution graph, hero
+  (texts-reveal trigger), contact form, contribution graph, hero
   role loop (`DiaText`). No state library (Zustand skipped — no cross-component
   client state exists).

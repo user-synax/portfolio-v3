@@ -10,7 +10,7 @@
 export default function Loading() {
   return (
     <div
-      className="mx-auto w-full max-w-[640px] px-5 pb-24 pt-16 sm:pt-20"
+      className="mx-auto w-full max-w-[640px] lg:max-w-[720px] px-5 pb-24 pt-16 sm:pt-20"
       aria-busy="true"
       aria-label="Loading"
     >

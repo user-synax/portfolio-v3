@@ -2,12 +2,9 @@ import type { Metadata } from "next";
 
 import { GithubStatsSection } from "@/components/github-stats";
 import { HeroContent } from "@/components/hero-content";
-import { SocialProofSection } from "@/components/social-proof-section";
+import { SocialsSection } from "@/components/socials-section";
 import { SpotlightSection } from "@/components/spotlight-card";
 import { StackSection } from "@/components/stack-section";
-import { DiscordWidget } from "@/components/widgets/discord-widget";
-import { GithubWidget } from "@/components/widgets/github-widget";
-import { WeatherWidget } from "@/components/widgets/weather-widget";
 import { pageAlternates } from "@/lib/metadata";
 
 export const metadata: Metadata = {
@@ -44,30 +41,16 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   return (
-    <div className="mx-auto w-full max-w-[640px] px-5 pb-24 pt-16 sm:pt-24">
+    <div className="mx-auto w-full max-w-[640px] lg:max-w-[720px] px-5 pb-24 pt-16 sm:pt-24">
       <HeroContent />
 
       <StackSection />
 
+      <SocialsSection />
+
       <SpotlightSection />
 
       <GithubStatsSection />
-
-      <SocialProofSection />
-
-      <section aria-label="Live updates" className="mt-16">
-        <div className="mb-3 flex items-center gap-3">
-          <h2 className="font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-faint">
-            Live
-          </h2>
-          <span className="h-px flex-1 bg-border" aria-hidden="true" />
-        </div>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          <GithubWidget />
-          <WeatherWidget />
-          <DiscordWidget />
-        </div>
-      </section>
     </div>
   );
 }

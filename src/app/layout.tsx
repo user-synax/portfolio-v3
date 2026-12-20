@@ -7,7 +7,7 @@ import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { PageTransition } from "@/components/page-transition";
-import Dither from "@/components/Dither";
+import DotGrid from "@/components/DotGrid";
 import { pageAlternates } from "@/lib/metadata";
 
 const fraunces = Fraunces({
@@ -81,25 +81,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             className={`dark ${GeistSans.variable} ${GeistMono.variable} ${fraunces.variable} h-full scroll-smooth antialiased`}
         >
             <body className="flex min-h-dvh flex-col">
-                <Dither
-                    className="portfolio-dither"
-                    waveColor="#e8b34b"
-                    backgroundColor="transparent"
-                    ditherMode="halftone"
-                    colorNum={4}
-                    pixelSize={3}
-                    scale={1.25}
-                    waveSpeed={0.012}
-                    waveFrequency={2.4}
-                    waveAmplitude={0.14}
-                    contrast={1.05}
-                    enableMouseInteraction
-                    mouseEffect="ripple"
-                    mouseRadius={0.22}
-                    mouseStrength={0.35}
-                    trail={0.25}
-                    clickRipple
-                    intro={false}
+                <DotGrid
+                    dpr={undefined}
+                    activeColor="#e8b34b"
+                    style={{ position: "fixed", inset: 0, zIndex: 0, pointerEvents: "none" }}
                 />
                 <script
                     type="application/ld+json"
@@ -109,9 +94,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 />
                 {/* Persistent shell — stays mounted across route changes, only the
             main content area transitions (see page-transition.tsx). */}
-                <SiteHeader />
-                <PageTransition>{children}</PageTransition>
-                <SiteFooter />
+                <div className="relative z-10 mx-auto flex w-full max-w-[640px] lg:max-w-[720px] flex-1 flex-col border-x border-border bg-black">
+                    <SiteHeader />
+                    <PageTransition>{children}</PageTransition>
+                    <SiteFooter />
+                </div>
             </body>
         </html>
     );

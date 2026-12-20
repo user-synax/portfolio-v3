@@ -45,7 +45,7 @@ export default function BlogsPage() {
   const posts = getAllPosts();
 
   return (
-    <div className="mx-auto w-full max-w-[640px] px-5 pb-24 pt-16 sm:pt-20">
+    <div className="mx-auto w-full max-w-[640px] lg:max-w-[720px] px-5 pb-24 pt-16 sm:pt-20">
       <Reveal className="flex flex-col gap-3">
         <RevealLine
           as="p"

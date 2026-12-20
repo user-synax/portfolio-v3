@@ -29,11 +29,8 @@ const GITHUB_USERNAME = "user-synax";
 export function GithubStatsSection() {
   return (
     <section aria-label="GitHub stats" className="mt-16">
-      <div className="mb-3 flex items-center gap-3">
-        <h2 className="font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-faint">
-          GitHub stats
-        </h2>
-        <span className="h-px flex-1 bg-border" aria-hidden="true" />
+      <div className="-mx-5 mb-4 border-y border-dashed border-border px-5 py-3">
+        <h2 className="text-[1.0625rem] font-semibold tracking-tight text-foreground">GitHub stats</h2>
       </div>
       <div className="rounded-lg border border-border bg-surface p-4">
         <ContributionGraph username={GITHUB_USERNAME}>

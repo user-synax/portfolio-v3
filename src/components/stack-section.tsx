@@ -1,7 +1,6 @@
 /**
- * "Stack" section for the home page — the tools Ayush claims in the hero
- * bio ("I build with Next.js, TypeScript and Tailwind day to day"), shown
- * as small bordered chips with logos from skillicons.dev.
+ * "Stack" section for the home page — the tools Ayush works with day to
+ * day, shown as small bordered chips with logos from skillicons.dev.
  *
  * One typed config array drives every group and chip. Primary tools get a
  * slightly brighter neutral border + text; hover/focus lifts the chip 1px and

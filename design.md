@@ -145,7 +145,20 @@ never get `Reveal`: only the title stack staggers, the article itself paints.
   below as before. The name itself is drawn by the TechText
   canvas wordmark (`src/components/TechText.jsx`) in Fraunces at weight 500,
   fitted to an 80px/112px box and left-aligned to the column edge, with the
-  accent only on its hover outline. URLs live in `src/lib/profile.ts` and load via
+  accent only on its hover outline. The bio's closing phrase is a slow
+  `DiaText` role loop (`src/components/hero-role.tsx` wrapping
+  `src/components/ui/dia-text.tsx`): the sentence reads "Building and
+  securing web apps as a …" and the role rotates through "Full-stack
+  developer.", "Bug whisperer.", "TypeScript therapist." and "Coffee-to-code
+  compiler." — swept in by a 1.2s gradient in existing tokens
+  (`--accent` → `--accent-hover` → `--muted`), held 2.4s, settled into
+  `--foreground`. The role sits at the end of the sentence on purpose: the
+  sweep's fixed-width box only hides its spare width at a line end, so the
+  sentence never jumps between phrases and wraps naturally (prefix / role)
+  on narrow screens. The wrapper overrides DiaText's align-bottom /
+  leading-100% box so the role sits on the bio's text baseline. Reduced
+  motion: instant settle, no loop. URLs live in
+  `src/lib/profile.ts` and load via
   plain `<img>` (no next/image remote config needed); empty values fall back to
   a token-only gradient banner and an "A" initial avatar.
 - **Eyebrow labels:** mono uppercase — every widget card and section starts with one.
@@ -258,5 +271,6 @@ fenced block.
   time, and no client JS ships for prose.
 - `/rss.xml` is a `force-static` route handler, built alongside the pages.
 - Client JS is limited to: route transition wrapper, nav active state, Reveal
-  (texts-reveal trigger), contact form, hover-card, contribution graph. No state
-  library (Zustand skipped — no cross-component client state exists).
+  (texts-reveal trigger), contact form, hover-card, contribution graph, hero
+  role loop (`DiaText`). No state library (Zustand skipped — no cross-component
+  client state exists).

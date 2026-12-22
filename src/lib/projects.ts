@@ -38,7 +38,7 @@ export const projects: Project[] = [
       "Full Stack Social Media, Tons of features, Real-time chat, voice chat, and a cosmetic economy for verified college students. Currently at soft-launch stage.",
     tags: ["Next.js", "TypeScript", "Realtime", "Voice chat"],
     site: "https://campuszen.tech",
-    repo: "https://github.com/user-synax/campusZen",
+    repo: "https://github.com/user-synax/campus-zen",
     cover: "/projects/campuszen.png",
     status: "Soft launch",
     content: `## The problem

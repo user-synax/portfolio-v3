@@ -2,12 +2,14 @@ import type { MetadataRoute } from "next";
 
 import { getAllPosts } from "@/lib/posts";
 import { projects } from "@/lib/projects";
+import { ULTRON_SNAPSHOT, missionSlug } from "@/lib/ultron";
 
 const SITE_URL = "https://synax.me";
 
 /**
  * Sitemap covering the actual static routes in src/app:
- * / (page.tsx), /projects (+ every case study), /blogs (+ every post),
+ * / (page.tsx), /projects (+ every case study), /ultron (+ every mission),
+ * /blogs (+ every post),
  * /contact. /api/contact is intentionally excluded — it is a POST endpoint,
  * not an indexable page. /rss.xml is a feed, not a page.
  */
@@ -21,6 +23,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${SITE_URL}/projects`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${SITE_URL}/ultron`,
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.8,
@@ -53,5 +61,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [...staticRoutes, ...projectPages, ...posts];
+  const missionPages: MetadataRoute.Sitemap = ULTRON_SNAPSHOT.map((mission) => ({
+    url: `${SITE_URL}/ultron/${missionSlug(mission)}`,
+    lastModified: new Date(mission.start),
+    changeFrequency: "monthly",
+    priority: 0.6,
+  }));
+
+  return [...staticRoutes, ...projectPages, ...missionPages, ...posts];
 }

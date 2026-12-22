@@ -209,6 +209,20 @@
   filter: none !important;
 }
 
+/*
+ * Ultron hero progress hairline — animates width 0 → inline style value on
+ * mount (CSS-only, no JS state). Reduced-motion users get the final width.
+ */
+@keyframes ultron-progress {
+  from { width: 0; }
+}
+.ultron-progress {
+  animation: ultron-progress 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ultron-progress { animation: none; }
+}
+
 /* Slide-in underline for links (design.md motion tokens) */
 .underline-slide {
   background-image: linear-gradient(currentColor, currentColor);

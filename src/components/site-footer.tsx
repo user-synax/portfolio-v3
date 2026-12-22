@@ -1,4 +1,5 @@
 import ParticleText from "@/components/ParticleText";
+import { ShareProfileCard } from "@/components/share-profile-card";
 import { SocialLinks } from "@/components/social-links";
 import { ViewCounter } from "@/components/view-counter";
 import { getViewCount } from "@/lib/view-counter";
@@ -23,10 +24,13 @@ export async function SiteFooter() {
         </div>
         <SocialLinks />
         <ViewCounter initialViews={views} />
-        <p className="text-[0.8125rem] text-faint">
-          © {new Date().getFullYear()} Ayush · Built with Next.js, Tailwind &
-          shadcn/ui
-        </p>
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+          <p className="text-[0.8125rem] text-faint">
+            © {new Date().getFullYear()} Ayush · Built with Next.js, Tailwind &
+            shadcn/ui
+          </p>
+          <ShareProfileCard />
+        </div>
       </div>
     </footer>
   );

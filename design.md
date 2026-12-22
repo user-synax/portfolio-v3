@@ -134,6 +134,10 @@ never get `Reveal`: only the title stack staggers, the article itself paints.
 
 - **Nav (persistent):** top bar inside the 640px column. Wordmark left (Fraunces "Ayush"),
   links right. Active link: accent text. Inactive: muted → foreground on hover.
+  Below `sm` the five links swap to a hamburger (bordered icon button, icon
+  rotates 90° on toggle) opening an animated panel under the bar —
+  grid-rows 200ms ease-out with links staggering up 40ms apart; the panel is
+  `inert` when closed and disabled under reduced motion.
 - **Centre column shell (all pages):** header, main and footer sit inside one
   centred `max-w-[640px] lg:max-w-[720px]` column (`src/app/layout.tsx`) with a pure-black
   (`bg-black`) fill and faint vertical hairlines (`border-x`) running the full
@@ -235,6 +239,40 @@ never get `Reveal`: only the title stack staggers, the article itself paints.
   accent eyebrow and the tag row; below it the article body in `.mdx-prose`
   (see "Blog post" below). Ends with a hairline rule and an accent "All posts"
   back-link.
+- **Share profile card (footer):** an outline "Share profile" button in the
+  footer opens a flat bordered dialog (`bg-surface`, 8px radius, no blur/glass
+  backdrop) previewing a portrait 1080×1350 card and offering Download PNG,
+  Copy link, native share (where available), and X / LinkedIn / WhatsApp.
+  The PNG is rendered server-side (`src/app/api/share-card`, `next/og`)
+  strictly from design tokens — `#0c0a09` ground, `--surface` hairline frame,
+  dashed rules, numbered mono rows, Fraunces name, amber only as the small
+  eyebrow square — with a QR to `synax.me` on a foreground tile. The card
+  image loads only when the dialog opens, so it costs nothing on page views.
+- **Ultron (`/ultron`, priority route — second in nav):** the 2027 plan —
+  52 weekly micro-project missions. Opens with a full-viewport hero
+  (`src/components/ultron-hero.tsx`): giant Fraunces ULTRON wordmark,
+  "Build. Break. Understand. Evolve." manifesto line, animated count-up
+  stat cells (missions / shipped / flagships / target hours, dashed grid)
+  and a 2px accent progress hairline (`ultron-progress` keyframe in
+  globals.css) — all numbers from live data, all motion off under
+  reduced-motion. Below the hero, missions group by quarter (Q1
+  Foundations → Q4 Production engineering) in the Stack numbered-row shell:
+  week + discipline (left column), `UL-xx` code + Fraunces name (links to
+  the detail page) + amber Flagship tag, build line, core concepts, and a
+  mono meta line (status dot in the semantic token color, difficulty, date
+  range, hours, progress when started); outbound links render only when
+  filled. Each mission has a detail page (`/ultron/[slug]`): facts box
+  (dashed label/value rows on `--surface`), outbound buttons, the Notion
+  page body rendered in `.mdx-prose` (weekly template: objective, concepts,
+  acceptance criteria, 7-day execution, definition of done, notes), and
+  prev/next mission links. Data is live from Notion via REST
+  (`src/lib/ultron.ts`, `NOTION_TOKEN` server env, hourly revalidate for
+  both query and blocks) with a bundled Dec 2026 snapshot + generated
+  template body as fallback. Everything is public (build in public):
+  concepts, criteria, hours, progress, learning/review notes. A large
+  feature block ("Build. Break. Understand. Evolve." + live counters)
+  sits on the home page under "Now building". The former `/now` page was
+  removed when Ultron took priority in the nav.
 
 ## Blog post (`.mdx-prose`)
 

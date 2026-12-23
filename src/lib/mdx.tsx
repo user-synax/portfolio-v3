@@ -5,7 +5,7 @@ import remarkGfm from "remark-gfm";
 import rehypePrettyCode from "rehype-pretty-code";
 
 /**
- * Shared MDX pipeline for blog posts and project case studies.
+ * Shared MDX pipeline for project case studies.
  *
  * Bodies are compiled at build time in Node, so remark/rehype plugins can be
  * passed as real functions here — that's what sidesteps Turbopack's

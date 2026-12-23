@@ -19,7 +19,7 @@ import { cn } from "@/lib/utils";
 
 const SITE_URL = "https://synax.me";
 const SHARE_TEXT =
-  "Ayush — full-stack developer in Delhi, building CampusZen, Kivo and Codingo:";
+  "Ayush Choudhary — full-stack web & Android developer in New Delhi, building CampusZen, Kivo and Codingo:";
 const CARD_URL = "/api/share-card";
 
 const SHARE_TARGETS = [
@@ -85,7 +85,7 @@ export function ShareProfileCard() {
 
   async function nativeShare() {
     try {
-      await navigator.share({ title: "Ayush — synax.me", text: SHARE_TEXT, url: SITE_URL });
+      await navigator.share({ title: "Ayush Choudhary — synax.me", text: SHARE_TEXT, url: SITE_URL });
     } catch {
       // User dismissed the sheet.
     }
@@ -137,7 +137,7 @@ export function ShareProfileCard() {
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
                   src={CARD_URL}
-                  alt="Ayush profile card — full-stack developer in New Delhi, synax.me"
+                  alt="Ayush Choudhary profile card — full-stack web & Android developer in New Delhi, synax.me"
                   className={cn(
                     "size-full object-cover transition-opacity duration-150",
                     cardLoaded ? "opacity-100" : "opacity-0",

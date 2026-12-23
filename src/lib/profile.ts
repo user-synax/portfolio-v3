@@ -1,9 +1,8 @@
 /**
- * Profile images — paste any public http(s) URL (or a /path in public/) below.
- * Plain <img> tags load these, so no next/image remote config is needed.
- * Empty values render a neutral placeholder until you fill them in.
+ * Profile images live in public/ so the home hero and share-card never
+ * depend on third-party hotlinks. Swap the files to update them.
  */
 export const profile = {
-  bannerUrl: "https://i.pinimg.com/originals/93/9e/92/939e9273e3d6ef4f281cda31e9e62488.gif",
-  avatarUrl: "https://avatars.githubusercontent.com/u/193066302?v=4",
+  bannerUrl: "/banner.gif",
+  avatarUrl: "/avatar.jpg",
 };

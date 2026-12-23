@@ -2,9 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
+import { JsonLd } from "@/components/json-ld";
 import { Reveal, RevealLine } from "@/components/reveal";
 import { Badge } from "@/components/ui/badge";
-import { pageAlternates } from "@/lib/metadata";
+import { ogImage, ogImageUrl, pageAlternates } from "@/lib/metadata";
+import { absoluteUrl, SITE_URL } from "@/lib/site";
+import { PERSON_ID, breadcrumbJsonLd } from "@/lib/schema";
 import { projects, type Project } from "@/lib/projects";
 
 /**
@@ -17,34 +20,60 @@ const projectList =
   projectNames.length > 1
     ? `${projectNames.slice(0, -1).join(", ")}, and ${projectNames[projectNames.length - 1]}`
     : projectNames.join("");
-const DESCRIPTION = `What Ayush is shipping: ${projectList} — the stack and story behind each one.`;
+const DESCRIPTION = `What Ayush Choudhary is shipping: ${projectList} — the stack and story behind each one.`;
+const PAGE_URL = absoluteUrl("/projects");
+const OG = {
+  eyebrow: "Work & side projects",
+  title: "Projects",
+  subtitle: DESCRIPTION,
+};
+const OG_IMAGE = ogImage(OG);
 
 export const metadata: Metadata = {
   title: "Projects",
   description: DESCRIPTION,
-  alternates: pageAlternates("https://synax.me/projects"),
+  alternates: pageAlternates(PAGE_URL),
   openGraph: {
-    title: "Projects — Ayush",
+    title: "Projects — Ayush Choudhary",
     description: DESCRIPTION,
-    url: "https://synax.me/projects",
+    url: PAGE_URL,
     siteName: "synax.me",
     type: "website",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Ayush — Full-stack developer building and securing web apps",
-      },
-    ],
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Projects — Ayush",
+    title: "Projects — Ayush Choudhary",
     description: DESCRIPTION,
-    images: ["/og-image.png"],
+    images: [ogImageUrl(OG)],
   },
 };
+
+const JSON_LD = [
+  breadcrumbJsonLd([
+    { name: "Home", url: SITE_URL },
+    { name: "Projects", url: PAGE_URL },
+  ]),
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${PAGE_URL}#page`,
+    url: PAGE_URL,
+    name: "Projects — Ayush Choudhary",
+    description: DESCRIPTION,
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+    about: { "@id": PERSON_ID },
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: projects.map((project, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: project.name,
+        url: absoluteUrl(`/projects/${project.slug}`),
+      })),
+    },
+  },
+];
 
 function ProjectLinks({ project }: { project: Project }) {
   if (!project.site && !project.repo) {
@@ -86,6 +115,7 @@ function ProjectLinks({ project }: { project: Project }) {
 export default function ProjectsPage() {
   return (
     <div className="mx-auto w-full max-w-[640px] lg:max-w-[720px] px-5 pb-24 pt-16 sm:pt-20">
+      <JsonLd data={JSON_LD} />
       <Reveal className="flex flex-col gap-3">
         <RevealLine
           as="p"
@@ -153,6 +183,17 @@ export default function ProjectsPage() {
           </article>
         ))}
       </div>
+
+      <p className="mt-8 flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.8125rem] text-muted-foreground">
+        Need a build like one of these?
+        <Link
+          href="/services"
+          className="underline-slide inline-flex items-center gap-1 text-accent"
+        >
+          See services &amp; pricing
+          <ArrowUpRight className="size-3.5" aria-hidden="true" />
+        </Link>
+      </p>
     </div>
   );
 }

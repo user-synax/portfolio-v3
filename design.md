@@ -5,7 +5,7 @@
 
 ## Concept
 
-Personal portfolio for Ayush. A warm, editorial-dark take on a developer portfolio:
+Personal portfolio for Ayush Choudhary. A warm, editorial-dark take on a developer portfolio:
 soft serif display type + a quiet grotesque body + mono accents. It should read like a
 well-set personal site, not a template.
 
@@ -113,9 +113,11 @@ appear, no blur-rise.
 
 ### Text reveal — top-of-page entrance (from transitions-dev skill, 18-texts-reveal)
 
-Installed verbatim from the `.agents` transitions-dev skill; markup driven by the
-`Reveal` / `RevealLine` components (`src/components/reveal.tsx`), which flip
-`.t-stagger.is-shown` on mount. Tokens below live in `globals.css` under `:root`.
+Progressive CSS-only variant. `Reveal` / `RevealLine` (`src/components/reveal.tsx`)
+settle inside the existing `.t-stagger` container and emit per-line index classes
+(`.t-stagger-line--1…6`); there is no client component and no JS toggle. Lines are
+visible by default, and the entrance is a CSS `@keyframes` animation that starts
+on first paint. Tokens below live in `globals.css` under `:root`.
 
 | Token | Value | Notes |
 | --- | --- | --- |
@@ -125,15 +127,18 @@ Installed verbatim from the `.agents` transitions-dev skill; markup driven by th
 | `--stagger-blur` | `3px` | entrance blur |
 | `--stagger-ease` | `cubic-bezier(0.22, 1, 0.36, 1)` | same curve as route transitions |
 
-**Usage:** hero (home) and the page-title stacks on /projects, /blogs, a blog
-post, and /contact only. Lines start hidden (CSS) and reveal after hydration —
-don't wrap critical above-the-fold copy in more than 6 lines. Post *bodies*
-never get `Reveal`: only the title stack staggers, the article itself paints.
+**Usage:** hero (home) and the page-title stacks on /projects, /services, /about
+and /contact only. Content is never hidden waiting for hydration — with JS
+blocked, lines stay visible; reduced-motion users skip the animation entirely.
+Don't wrap critical above-the-fold copy in more than 6 lines. Case-study
+*bodies* never get `Reveal`: only the title stack staggers, the article itself
+paints.
 
 ## Component patterns
 
 - **Nav (persistent):** top bar inside the 640px column. Wordmark left (Fraunces "Ayush"),
-  links right. Active link: accent text. Inactive: muted → foreground on hover.
+  links right: Home, Projects, Services, About, Contact. Active link:
+  accent pill (`bg-accent-soft`); inactive: muted → foreground on hover.
   Below `sm` the five links swap to a hamburger (bordered icon button, icon
   rotates 90° on toggle) opening an animated panel under the bar —
   grid-rows 200ms ease-out with links staggering up 40ms apart; the panel is
@@ -148,32 +153,40 @@ never get `Reveal`: only the title stack staggers, the article itself paints.
   the column keep their `--surface` fill.
 - **Profile header (home):** replaces the old text-only hero. Banner is a
   column-width tile (`aspect-[3/1]`, `max-h-40` / `sm:max-h-56`), 8px radius,
-  hairline border, image `object-cover` with pixelated rendering (the current
-  banner is a 540×304 pixel-art GIF, so a panoramic crop would stretch it). Avatar is a 96px/112px circle overlapping the
-  banner's bottom-left by 40px/48px, with a 4px `--background` ring and a
-  hairline border to separate it. The name keeps the Hero name scale, with the
-  WoodyWink sheriff sticker at its top-right; intro, buttons and socials stack
-  below. The name itself is drawn by the TechText
-  canvas wordmark (`src/components/TechText.jsx`) in Fraunces at weight 500,
-  fitted to an 80px/112px box and left-aligned to the column edge, with the
-  accent only on its hover outline. Below the name, an intro block (reference
-  the owner picked, replacing the old bio paragraphs): a time-based italic
-  greeting with a `SolidStar` sticker right beside it
+  hairline border, image `object-cover` with pixelated rendering (a 540×304
+  pixel-art GIF, so a panoramic crop would stretch it). Avatar is a 96px/112px
+  circle overlapping the banner's bottom-left by 40px/48px, with a 4px
+  `--background` ring and a hairline border to separate it. Both files are
+  self-hosted in `public/` (`/banner.gif`, `/avatar.jpg`); empty values in
+  `src/lib/profile.ts` fall back to a token-only gradient banner and an "A"
+  initial avatar. The name keeps the Hero name scale, with the WoodyWink
+  sheriff sticker at its top-right. The `<h1>` carries a visually hidden full
+  name + role ("Ayush Choudhary — full-stack web & Android developer in New
+  Delhi") and the TechText canvas wordmark (`src/components/TechText.jsx`,
+  `aria-hidden`) in Fraunces at weight 500, fitted to an 80px/112px box and
+  left-aligned to the column edge. Below the name, an intro block: a
+  time-based italic greeting with a `SolidStar` sticker right beside it
   (`src/components/hero-greeting.tsx` — visitor-local morning/afternoon/
   evening, static "Good morning!" default so SSR and hydration match), a
   full-width dashed rule, then three bullets — bold lead-in with an inline
-  hand-drawn sticker (`CrtMonitor` / `SpiralNotebook` / `PaperPlane`) and a
-  muted continuation; the project names in the third bullet link out via the
-  existing `ProjectLink`. URLs live in
-  `src/lib/profile.ts` and load via
-  plain `<img>` (no next/image remote config needed); empty values fall back to
-  a token-only gradient banner and an "A" initial avatar.
+  hand-drawn sticker (`CrtMonitor` / `SpiralNotebook` / `PaperPlane`): full
+  name + role in New Delhi; FCIT 2026 full-stack teacher internship + Diploma
+  in Information Technology; current projects CampusZen, Kivo and Codingo
+  linking out via `ProjectLink`. Primary CTA is "Book a call" (WhatsApp
+  `wa.me/918826343179`, prefilled message) beside an outline "View projects"
+  anchor to `#projects`; the icon-only `SocialLinks` row sits alongside. A
+  small mono meta row links About, Services & pricing and Resume (PDF), above
+  the view counter.
 - **Eyebrow labels:** mono uppercase — card labels and subpage title stacks still start with one; homepage section titles use the heading band under "Centre column shell" instead.
 - **Spotlight cards (home "Now building"):** deliberately simple bordered text
-  cards (server component, no cover image, no hover preview): mono status
-  eyebrow, Fraunces title linking to the live site/repo, tagline, and explicit
-  "Visit site" / "GitHub" links pinned to the card bottom. Hover: -1px lift +
-  accent border (150ms), title → accent.
+  cards (server component, no cover image, no hover preview) for all three
+  projects from `src/lib/projects.ts`: mono status eyebrow, Fraunces title
+  linking to the live site/repo, tagline, and explicit "Visit site" /
+  "GitHub" links plus a "Case study" link to `/projects/[slug]` pinned to the
+  card bottom. Three cards in a two-column grid at `sm`, the odd last card
+  spanning both columns. The section heading band carries an "All projects"
+  link to `/projects`. Hover: -1px lift + accent border (150ms), title →
+  accent.
 - **Stack chips (home, under the hero):** small bordered chips (`rounded-lg`,
   dashed border, `gap-2` row, `h-9`) with a 20px colorful logo + sans name,
   rendered from one typed config array (`STACK_GROUPS` in
@@ -184,24 +197,29 @@ never get `Reveal`: only the title stack staggers, the article itself paints.
   hover/focus; both are disabled under reduced motion. Logos render in full
   color — the only "brand color" allowed on the page. Layout (all screens,
   following a reference the owner picked): six groups — Language / Frontend /
-  Backend / Database / Infra / Workflow & AI, ~26 tools — as numbered rows
+  Backend / Database / Infra / Workflow & AI, 26 tools — as numbered rows
   (`01` mono/faint + label in a left column, widening at `sm`/`lg`) separated
   by dashed hairlines; chips are dashed 36px pills with a 20px colorful logo
-  and an always-visible name. Brands skillicons.dev lacks (shadcn/ui, TanStack,
-  tRPC, better-auth, Cursor, AI SDK) load from the simpleicons CDN via each
-  item's `src` override, forced white where the brand mark is black so it
-  stays visible on the dark surface. Hover/focus tooltip shows name + note.
+  and an always-visible name. Every logo is self-hosted at
+  `public/stack/<icon>.svg` (26 SVGs, white-forced where the brand mark is
+  black) — zero third-party image requests on the home page. Hover/focus
+  tooltip shows name + note.
+- **Social proof (home, under "Now building"):** real receipts instead of
+  invented client quotes — three Fraunces pull-quote cards (`rounded-lg`,
+  `bg-surface`, mono `01 · AI search result · …` eyebrow) sourced from the
+  AI-search screenshots in `public/social-proof/`, followed by both screenshots
+  in a `sm:grid-cols-2` grid (plain `<img>`, lazy, hairline framed, each
+  linking to the full image in a new tab, mono caption).
 - **Socials section (home, under Stack):** dashed-frame grid (`rounded-lg`,
   dashed hairlines between cells) of profile cells — bordered 40px icon tile,
   name (foreground/500), mono handle below. One column on mobile, two from
   `sm`. Whole cell is the link (new tab; Email = mailto), hover `bg-surface`
-  + tile icon → accent, focus inset accent ring. Cells without a confirmed
-  handle yet (Peerlist / Discord / Reddit) render as muted non-link
-  "Coming soon" placeholders — same convention as the hero socials row;
-  giving a cell `href` + handle in `socials-section.tsx` makes it live.
-  Brand icons live in `src/components/icons.tsx` (simple-icons paths,
-  `currentColor`).
-- **GitHub stats card (home, under "Now building"):** contribution calendar from
+  + tile icon → accent, focus inset accent ring. Six live cells: GitHub, X
+  (Twitter), Peerlist, Discord, Email (`user-synax@proton.me`) and WhatsApp
+  (`+91 88263 43179`). Brand icons live in `src/components/icons.tsx`
+  (simple-icons paths, `currentColor`); `src/lib/socials.ts` drives the
+  icon-only hero/footer row (Instagram, GitHub, LinkedIn, X, Email, WhatsApp).
+- **GitHub stats card (home, under "Social proof"):** contribution calendar from
   Ayush's `contribution-graph.tsx`, inside a bordered `bg-surface` card.
   GitHub-green level ramp (level 0 = muted raised tone), month labels, rolling
   "last year" total + Less/More legend, horizontal scroll auto-pinned to the
@@ -224,21 +242,12 @@ never get `Reveal`: only the title stack staggers, the article itself paints.
 - **Project case study (`/projects/[slug]`):** fixed header stack (mono status
   eyebrow, Fraunces name, tagline, tag chips, outbound links, 16:9 cover) using the
   standard `Reveal` entrance (the cover is the sixth and last line), then the
-  free-form MDX body in `.mdx-prose` — the same pipeline as blog posts, shared from
+  free-form MDX body in `.mdx-prose` — the shared pipeline in
   `src/lib/mdx.tsx`. If a project sets `embed` (a public, no-auth demo URL), the
   cover slot becomes a framed live demo with a mono "no signup" header bar and a
   full-screen link instead of a static image. Ends with a hairline rule and an accent "All projects"
   back-link. The body never animates. Content lives inline in
   `src/lib/projects.ts`.
-- **Blog list (`/blogs`):** same eyebrow → Fraunces title → muted body stack as the
-  other subpages, then bordered `bg-surface` rows. Each row: mono meta line
-  (`01 · 20 Sep 2026 · 4 min read`), Fraunces `1.0625rem` title, meta-sized
-  description, mono tag row. The whole row is the link. Hover matches the card
-  token: -1px lift + accent border, title → accent (150ms).
-- **Blog post (`/blogs/[slug]`):** title stack adds date · reading time in the
-  accent eyebrow and the tag row; below it the article body in `.mdx-prose`
-  (see "Blog post" below). Ends with a hairline rule and an accent "All posts"
-  back-link.
 - **Share profile card (footer):** an outline "Share profile" button in the
   footer opens a flat bordered dialog (`bg-surface`, 8px radius, no blur/glass
   backdrop) previewing a portrait 1080×1350 card and offering Download PNG,
@@ -248,38 +257,45 @@ never get `Reveal`: only the title stack staggers, the article itself paints.
   dashed rules, numbered mono rows, Fraunces name, amber only as the small
   eyebrow square — with a QR to `synax.me` on a foreground tile. The card
   image loads only when the dialog opens, so it costs nothing on page views.
-- **Ultron (`/ultron`, priority route — second in nav):** the 2027 plan —
-  52 weekly micro-project missions. Opens with a full-viewport hero
-  (`src/components/ultron-hero.tsx`): giant Fraunces ULTRON wordmark,
-  "Build. Break. Understand. Evolve." manifesto line, animated count-up
-  stat cells (missions / shipped / flagships / target hours, dashed grid)
-  and a 2px accent progress hairline (`ultron-progress` keyframe in
-  globals.css) — all numbers from live data, all motion off under
-  reduced-motion. Below the hero, missions group by quarter (Q1
-  Foundations → Q4 Production engineering) in the Stack numbered-row shell:
-  week + discipline (left column), `UL-xx` code + Fraunces name (links to
-  the detail page) + amber Flagship tag, build line, core concepts, and a
-  mono meta line (status dot in the semantic token color, difficulty, date
-  range, hours, progress when started); outbound links render only when
-  filled. Each mission has a detail page (`/ultron/[slug]`): facts box
-  (dashed label/value rows on `--surface`), outbound buttons, the Notion
-  page body rendered in `.mdx-prose` (weekly template: objective, concepts,
-  acceptance criteria, 7-day execution, definition of done, notes), and
-  prev/next mission links. Data is live from Notion via REST
-  (`src/lib/ultron.ts`, `NOTION_TOKEN` server env, hourly revalidate for
-  both query and blocks) with a bundled Dec 2026 snapshot + generated
-  template body as fallback. Everything is public (build in public):
-  concepts, criteria, hours, progress, learning/review notes. A large
-  feature block ("Build. Break. Understand. Evolve." + live counters)
-  sits on the home page under "Now building". The former `/now` page was
-  removed when Ultron took priority in the nav.
+  - **Per-page social cards (`/api/og`):** every route passes `title`,
+    `subtitle` and an `eyebrow` to `src/lib/metadata.ts → ogImage()` /
+    `ogImageUrl()`. The handler renders a 1200×630 PNG with `next/og`
+    using the same fonts (`src/lib/og-fonts.ts`, shared with the share
+    card) and tokens — warm ground, hairline frame, dashed rules,
+    Fraunces title, Geist body, mono meta and one amber square. Long
+    query text is clamped so a hand-crafted URL can't blow up the layout.
+    Cache-Control: `public, max-age=86400, s-maxage=604800,
+    stale-while-revalidate=86400`.
+  - **Services (`/services`):** eyebrow → title → body stack (eyebrow and
+    description call out the 50% off lifetime offer), then four offer cards
+    ordered **low to high** by standard price. Each card is a `rounded-lg
+    bg-surface` tile with a subtle accent top hairline and corner glow; hover
+    lifts it 1px and brightens the border. Inside: `01 / 04` mono index left,
+    timeline pill (clock icon) right, Fraunces title, summary, "Best for",
+    a bordered price panel (mono "Starting at", large Fraunces **half price**
+    via `Intl.NumberFormat("en-IN")`, `<s>` struck-through standard price,
+    accent pill `BadgePercent` + "50% Off Lifetime"), "What you get" two-column
+    checklist with `Check` icons and title + detail per deliverable, and a
+    dashed footer with a short fixed-quote note plus an outline WhatsApp
+    button prefilled per offer. Below: INR disclaimer, Questions section
+    (dashed heading band + bordered rows, including how the lifetime offer
+    works) and an "Something else?" CTA card. JSON-LD:
+    `ProfessionalService` + `OfferCatalog`/`Offer`/`Service` (discounted
+    prices) and `FAQPage` (matching the visible FAQ) + `BreadcrumbList`.
+  - **About (`/about`):** eyebrow → name → role, WhatsApp + services
+    buttons, numbered dashed `<dl>` fact rows (location, role, focus,
+    credentials, tools, now), "The short version" prose and social
+    links. `ProfilePage` + `BreadcrumbList` JSON-LD.
+  - **Contact (`/contact`):** intro stack, two quick-contact cards
+    (WhatsApp with full number, Email) above the existing form, then
+    socials. `ContactPage` + `BreadcrumbList` JSON-LD.
 
-## Blog post (`.mdx-prose`)
+## Case-study prose (`.mdx-prose`)
 
-Article bodies render from `content/blogs/*.mdx` via `next-mdx-remote`. All
-styling is plain CSS scoped to `.mdx-prose` in `globals.css` — CSS is required
-here because `:not(pre) > code` is the only way to tell inline code from a
-fenced block.
+Case-study bodies come from MDX strings in `src/lib/projects.ts`, compiled via
+`next-mdx-remote` in `src/lib/mdx.tsx`. All styling is plain CSS scoped to
+`.mdx-prose` in `globals.css` — CSS is required here because `:not(pre) > code`
+is the only way to tell inline code from a fenced block.
 
 - **Body:** `0.9375rem / 1.7`, muted foreground. `p` gap `1.15em`.
 - **h2:** Fraunces `1.0625rem / 1.3` weight 600, foreground (doubles as the
@@ -287,7 +303,8 @@ fenced block.
 - **h3:** Geist Sans `0.9375rem` weight 600, foreground, `1.75em`.
 - **Lists:** disc/decimal, `faint` markers, `1.35em` indent.
 - **Links:** accent + `underline-slide`, hover `--accent-hover`. External links
-  open in a new tab (`src/app/blogs/[slug]/mdx.tsx`); internal ones client-navigate.
+  open in a new tab; internal ones client-navigate (mapping in
+  `src/lib/mdx.tsx`).
 - **Inline code:** `--raised` fill, hairline border, 6px radius, **foreground
   text** — accent stays reserved (a code-heavy post must not turn amber).
 - **Blockquote:** 2px accent left rule, italic, muted.
@@ -315,13 +332,15 @@ fenced block.
 - The contribution graph fetches client-side (its data source is a
   render-function compound component) and shows a shimmer placeholder at the
   same footprint while loading.
-- Skillicons logos load directly from `skillicons.dev` as plain `<img>` (20px,
-  lazy) — no next/image remote config needed.
-- Blog posts are compiled at build time (`generateStaticParams` pre-renders
-  every slug) — Shiki highlighting and MDX compilation cost nothing at request
-  time, and no client JS ships for prose.
-- `/rss.xml` is a `force-static` route handler, built alongside the pages.
-- Client JS is limited to: route transition wrapper, nav active state, Reveal
-  (texts-reveal trigger), contact form, contribution graph, hero
-  role loop (`DiaText`). No state library (Zustand skipped — no cross-component
-  client state exists).
+- Stack logos are self-hosted SVGs in `public/stack/<icon>.svg` (26 icons,
+  from skillicons.dev / simpleicons, white-forced where the brand mark is
+  black) and render as plain `<img>` (20px, lazy) — no third-party image
+  requests on the home page.
+- Case-study bodies are compiled at build time (`generateStaticParams`
+  pre-renders every project) — Shiki highlighting and MDX compilation cost
+  nothing at request time, and no client JS ships for prose.
+- Client JS is limited to: route transition wrapper, nav active state, contact
+  form, contribution graph, hero role loop (`DiaText`) and `HeroGreeting`
+  (`useSyncExternalStore`). `Reveal` is a server component with CSS-only
+  animation. No state library (Zustand skipped — no cross-component client
+  state exists).

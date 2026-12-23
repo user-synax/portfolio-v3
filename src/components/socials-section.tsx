@@ -7,16 +7,16 @@
  * real handle + href to a cell here to make it live; nothing else changes.
  */
 
-import { Mail } from "lucide-react";
+import { Mail, MessageCircle } from "lucide-react";
 import type { ComponentType, SVGProps } from "react";
 
 import {
   DiscordIcon,
   GithubIcon,
   PeerlistIcon,
-  RedditIcon,
   XIcon,
 } from "@/components/icons";
+import { OWNER, WHATSAPP_URL } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 type SocialCell = {
@@ -32,8 +32,8 @@ const CELLS: SocialCell[] = [
   { label: "X (Twitter)", handle: "@user_synax", href: "https://x.com/user_synax", icon: XIcon },
   { label: "Peerlist", handle: "@usersynax", href: "https://peerlist.io/usersynax", icon: PeerlistIcon },
   { label: "Discord", handle: "@user-synax", href: "https://discord.com/users/1159346572195274842", icon: DiscordIcon },
-  { label: "Email", handle: "user-synax@proton.me", href: "mailto:user-synax@proton.me", icon: Mail },
-  { label: "Reddit", handle: "Coming soon", icon: RedditIcon },
+  { label: "Email", handle: OWNER.email, href: `mailto:${OWNER.email}`, icon: Mail },
+  { label: "WhatsApp", handle: OWNER.phoneDisplay, href: WHATSAPP_URL, icon: MessageCircle },
 ];
 
 function CellBody({ cell }: { cell: SocialCell }) {

@@ -3,10 +3,15 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 
+import { JsonLd } from "@/components/json-ld";
 import { Reveal, RevealLine } from "@/components/reveal";
+import { buttonVariants } from "@/components/ui/button";
 import { renderMdx } from "@/lib/mdx";
-import { pageAlternates } from "@/lib/metadata";
+import { ogImage, ogImageUrl, pageAlternates } from "@/lib/metadata";
 import { getProject, projects } from "@/lib/projects";
+import { breadcrumbJsonLd, PERSON_ID } from "@/lib/schema";
+import { absoluteUrl, SITE_URL } from "@/lib/site";
+import { cn } from "@/lib/utils";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -17,7 +22,7 @@ export function generateStaticParams() {
 
 /**
  * Unknown slugs are rejected before the page runs, so Next serves a real
- * 404 instead of a streamed soft-404. Same reasoning as blogs/[slug].
+ * 404 instead of a streamed soft-404.
  */
 export const dynamicParams = false;
 
@@ -28,34 +33,32 @@ export async function generateMetadata({
   const project = getProject(slug);
   if (!project) return {};
 
-  const url = `https://synax.me/projects/${project.slug}`;
+  const url = absoluteUrl(`/projects/${project.slug}`);
   const description = project.tagline;
+  const og = {
+    eyebrow: project.status ?? "Case study",
+    title: project.name,
+    subtitle: description,
+  };
 
   return {
     title: project.name,
     description,
     alternates: pageAlternates(url),
     openGraph: {
-      title: `${project.name} — Ayush`,
+      title: `${project.name} — Ayush Choudhary`,
       description,
       url,
       siteName: "synax.me",
       type: "article",
       tags: project.tags,
-      images: [
-        {
-          url: "/og-image.png",
-          width: 1200,
-          height: 630,
-          alt: "Ayush — Full-stack developer building and securing web apps",
-        },
-      ],
+      images: [ogImage(og)],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${project.name} — Ayush`,
+      title: `${project.name} — Ayush Choudhary`,
       description,
-      images: ["/og-image.png"],
+      images: [ogImageUrl(og)],
     },
   };
 }
@@ -65,10 +68,50 @@ export default async function ProjectPage({ params }: Params) {
   const project = getProject(slug);
   if (!project) notFound();
 
+  const url = absoluteUrl(`/projects/${project.slug}`);
+  const og = ogImage({
+    eyebrow: project.status ?? "Case study",
+    title: project.name,
+    subtitle: project.tagline,
+  });
+  const jsonLd = [
+    breadcrumbJsonLd([
+      { name: "Home", url: SITE_URL },
+      { name: "Projects", url: absoluteUrl("/projects") },
+      { name: project.name, url },
+    ]),
+    {
+      "@context": "https://schema.org",
+      "@type": "CreativeWork",
+      "@id": `${url}#case-study`,
+      name: `${project.name} — case study`,
+      headline: project.tagline,
+      description: project.description,
+      url,
+      creator: { "@id": PERSON_ID },
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+      inLanguage: "en",
+      image: og.url,
+      about: {
+        "@type": "SoftwareApplication",
+        "@id": `${url}#app`,
+        name: project.name,
+        description: project.tagline,
+        applicationCategory:
+          project.slug === "codingo" ? "EducationalApplication" : "WebApplication",
+        operatingSystem: "Web",
+        author: { "@id": PERSON_ID },
+        ...(project.site ? { url: project.site } : {}),
+        ...(project.repo ? { sameAs: project.repo } : {}),
+      },
+    },
+  ];
+
   const body = await renderMdx(project.content);
 
   return (
     <article className="mx-auto w-full max-w-[640px] lg:max-w-[720px] px-5 pb-24 pt-16 sm:pt-20">
+      <JsonLd data={jsonLd} />
       <Reveal className="flex flex-col gap-3">
         <RevealLine
           as="p"
@@ -181,7 +224,29 @@ export default async function ProjectPage({ params }: Params) {
 
       <div className="mdx-prose mt-8">{body}</div>
 
-      <div className="mt-12 border-t border-border pt-6">
+      <aside className="mt-12 flex flex-col gap-4 rounded-lg border border-border bg-surface p-6 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p className="font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-accent">
+            Need something like this?
+          </p>
+          <p className="mt-2 max-w-[42ch] text-[0.9375rem] leading-relaxed text-muted-foreground">
+            I take on freelance builds, realtime features and security
+            hardening — scoped and priced upfront.
+          </p>
+        </div>
+        <Link
+          href="/services"
+          className={cn(
+            buttonVariants({ variant: "outline", size: "lg" }),
+            "shrink-0",
+          )}
+        >
+          Services &amp; pricing
+          <ArrowUpRight className="size-4" aria-hidden="true" />
+        </Link>
+      </aside>
+
+      <div className="mt-8 border-t border-border pt-6">
         <Link
           href="/projects"
           className="underline-slide inline-flex items-center gap-1.5 text-sm text-accent"

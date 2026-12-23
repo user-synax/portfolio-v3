@@ -155,72 +155,38 @@
 }
 
 /*
- * Texts reveal — transitions-dev skill (18-texts-reveal.md), installed
- * verbatim. Lines start hidden; `.t-stagger.is-shown` plays the staggered
- * blurred rise. Reveal component toggles the class on mount.
+ * Texts reveal — transitions-dev skill (18-texts-reveal.md), progressive
+ * CSS-only variant. Lines are visible by default; the animation runs from
+ * CSS on first paint with no JS/hydration dependency, so blocked or broken
+ * JS can never hide copy. Reduced-motion users skip the animation entirely.
  */
 .t-stagger-line {
   display: block;
-  opacity: 0;
-  transform: translateY(var(--stagger-distance));
-  filter: blur(var(--stagger-blur));
-  transition:
-    opacity var(--stagger-dur) var(--stagger-ease),
-    transform var(--stagger-dur) var(--stagger-ease),
-    filter var(--stagger-dur) var(--stagger-ease);
-  will-change: transform, opacity, filter;
 }
-/* Per-line delay helpers (per skill docs: N-1 × --stagger-stagger). */
-.t-stagger-line--1 { transition-delay: calc(var(--stagger-stagger) * 0); }
-.t-stagger-line--2 { transition-delay: calc(var(--stagger-stagger) * 1); }
-.t-stagger-line--3 { transition-delay: calc(var(--stagger-stagger) * 2); }
-.t-stagger-line--4 { transition-delay: calc(var(--stagger-stagger) * 3); }
-.t-stagger-line--5 { transition-delay: calc(var(--stagger-stagger) * 4); }
-.t-stagger-line--6 { transition-delay: calc(var(--stagger-stagger) * 5); }
+.t-stagger-line--1 { --stagger-index: 0; }
+.t-stagger-line--2 { --stagger-index: 1; }
+.t-stagger-line--3 { --stagger-index: 2; }
+.t-stagger-line--4 { --stagger-index: 3; }
+.t-stagger-line--5 { --stagger-index: 4; }
+.t-stagger-line--6 { --stagger-index: 5; }
 
-.t-stagger.is-shown .t-stagger-line {
-  opacity: 1;
-  transform: translateY(0);
-  filter: blur(0);
+@keyframes texts-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(var(--stagger-distance));
+    filter: blur(var(--stagger-blur));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
 }
-.t-stagger.is-hiding .t-stagger-line {
-  opacity: 0;
-  transform: translateY(0);
-  filter: blur(0);
-  transition:
-    opacity 200ms ease,
-    transform 0s linear,
-    filter 0s linear;
-  transition-delay: 0s;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .t-stagger-line { transition: none !important; }
-}
-/* Settle guarantee: after the full stagger window (500ms dur + 200ms max
-   delay), force lines to their resting state. Covers environments where
-   transitions never run (background tabs, frozen compositors) so copy can
-   never stay invisible. In browsers the transition has already finished,
-   so this is a visual no-op. */
-.t-stagger-settled .t-stagger-line {
-  transition: none !important;
-  opacity: 1 !important;
-  transform: none !important;
-  filter: none !important;
-}
-
-/*
- * Ultron hero progress hairline — animates width 0 → inline style value on
- * mount (CSS-only, no JS state). Reduced-motion users get the final width.
- */
-@keyframes ultron-progress {
-  from { width: 0; }
-}
-.ultron-progress {
-  animation: ultron-progress 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-@media (prefers-reduced-motion: reduce) {
-  .ultron-progress { animation: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .t-stagger-line {
+    animation: texts-reveal var(--stagger-dur) var(--stagger-ease) both;
+    animation-delay: calc(var(--stagger-stagger) * var(--stagger-index, 0));
+  }
 }
 
 /* Slide-in underline for links (design.md motion tokens) */
@@ -237,7 +203,7 @@
 }
 
 /*
- * Blog post prose (design.md → "Blog post" section).
+ * Case-study prose (design.md → "Case-study prose" section).
  *
  * Scoped to `.mdx-prose` so the rest of the site is untouched. Every size
  * below is already on the design.md type scale — no new tokens are

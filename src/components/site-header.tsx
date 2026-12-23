@@ -10,9 +10,9 @@ import { cn } from "@/lib/utils";
 
 const navItems = [
   { label: "Home", href: "/" },
-  { label: "Ultron", href: "/ultron" },
   { label: "Projects", href: "/projects" },
-  // { label: "Blogs", href: "/blogs" },
+  { label: "Services", href: "/services" },
+  { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -30,7 +30,10 @@ function NavLink({
   style?: React.CSSProperties;
 }) {
   const pathname = usePathname();
-  const active = pathname === href;
+  const active =
+    href === "/"
+      ? pathname === "/"
+      : pathname === href || pathname.startsWith(`${href}/`);
 
   return (
     <Link
@@ -66,7 +69,7 @@ export function SiteHeader() {
           Ayush
         </Link>
 
-        {/* Desktop nav — 5 links only fit from sm up. */}
+        {/* Desktop nav — five links fit from sm up. */}
         <nav className="hidden items-center gap-1 sm:flex" aria-label="Main">
           {navItems.map((item) => (
             <NavLink key={item.href} {...item} />

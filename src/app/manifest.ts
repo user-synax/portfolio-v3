@@ -1,16 +1,16 @@
 import type { MetadataRoute } from "next";
 
 /**
- * Web app manifest — reuses the existing site name/tagline and theme
- * colors from globals.css. Icon points at the existing src/app/icon.svg
- * (served by Next as the favicon); no new icon artwork is generated here.
+ * Web app manifest — reuses the site identity/theme colors from
+ * globals.css. Icon points at the existing src/app/icon.svg (served by
+ * Next as the favicon); no new icon artwork is generated here.
  */
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Ayush — Full-stack developer in Delhi",
+    name: "Ayush Choudhary — Full-stack web & Android developer",
     short_name: "Ayush",
     description:
-      "Self-taught full-stack developer in Delhi building CampusZen and Kivo.",
+      "Portfolio of Ayush Choudhary — full-stack web and Android developer in New Delhi building CampusZen, Kivo and Codingo.",
     start_url: "/",
     display: "standalone",
     background_color: "#0c0a09",

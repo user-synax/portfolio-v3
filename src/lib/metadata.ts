@@ -25,18 +25,20 @@ export type OgImageInput = {
   eyebrow?: string;
 };
 
-/** Per-page 1200×630 social card rendered by /api/og. */
-export function ogImageUrl({ title, subtitle, eyebrow }: OgImageInput): string {
-  const params = new URLSearchParams({ title, subtitle });
-  if (eyebrow) params.set("eyebrow", eyebrow);
-  return `${SITE_URL}/api/og?${params.toString()}`;
+/**
+ * The one final social card: public/kground.png (1200×630).
+ * `input` is ignored — kept so existing call sites stay unchanged.
+ */
+export function ogImageUrl(_input?: OgImageInput): string {
+  return `${SITE_URL}/kground.png`;
 }
 
-export function ogImage(input: OgImageInput) {
+export function ogImage(_input?: OgImageInput) {
   return {
-    url: ogImageUrl(input),
+    url: ogImageUrl(),
     width: 1200,
     height: 630,
-    alt: input.eyebrow ? `${input.eyebrow} — ${input.title}` : input.title,
+    type: "image/png" as const,
+    alt: "Ayush Choudhary — Full Stack Developer",
   };
 }
